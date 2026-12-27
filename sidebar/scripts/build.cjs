@@ -1,0 +1,17 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const root = path.resolve(__dirname, '..');
+require('./build-markdown.cjs');
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'addon/manifest.json')));
+const {checkManifest} = require('./check-manifest.cjs');
+checkManifest(manifest);
+require('./check-localization.cjs').checkAddonLocalization(path.join(root, 'addon'));
+if (JSON.parse(fs.readFileSync(path.join(root, 'package.json'))).version !== manifest.version) throw new Error('Package and addon versions do not match.');
+const output = path.join(root, 'dist', `zotero-local-chat-${manifest.version}.xpi`);
+for (const file of ['addon/bootstrap.js', 'addon/chrome/content/core.js','addon/chrome/content/pdf-tools.js','addon/chrome/content/web-pane.js','addon/chrome/content/ChatGPTWebChild.mjs']) execFileSync(process.execPath, ['--check', path.join(root,file)]);
+fs.mkdirSync(path.dirname(output), { recursive: true });
+fs.rmSync(output, { force: true });
+execFileSync('zip', ['-q', '-r', output, '.'], { cwd: path.join(root, 'addon') });
+execFileSync('unzip', ['-t', output], { stdio: 'ignore' });
+console.log(output);

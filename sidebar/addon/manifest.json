@@ -1,0 +1,19 @@
+{
+  "manifest_version": 2,
+  "name": "Paper Sidebar for Zotero",
+  "version": "0.4.4",
+  "description": "固定在 Zotero 右侧的 ChatGPT 网页与本机 Codex，支持原 PDF 附件、划词提问和 Notion 整理。",
+  "author": "Wenhan Yu",
+  "icons": {
+    "48": "chrome/content/chatgpt.svg",
+    "96": "chrome/content/chatgpt.svg"
+  },
+  "applications": {
+    "zotero": {
+      "id": "zotero-local-chat@wenhanyu.local",
+      "update_url": "https://zotero-local-chat.invalid/updates.json",
+      "strict_min_version": "7.9.9",
+      "strict_max_version": "10.9.9"
+    }
+  }
+}
